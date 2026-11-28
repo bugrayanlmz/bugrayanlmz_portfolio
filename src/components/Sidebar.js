@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FiHome,
   FiMap,
@@ -10,8 +10,6 @@ import {
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 
 function Sidebar({ activeSection, onSectionChange, isOpen }) {
-  const navigate = useNavigate();
-
   const navItems = [
     { id: "about", label: "Home", icon: FiHome, number: "1", path: "/" },
     {
@@ -52,16 +50,10 @@ function Sidebar({ activeSection, onSectionChange, isOpen }) {
     },
   ];
 
-  const handleNavClick = (e, path) => {
-    e.preventDefault();
-    navigate(path);
-    onSectionChange();
-  };
-
   return (
     <aside className={`sidebar ${isOpen ? "active" : ""}`}>
       <div className="profile">
-        <img src="/images/profile.jpeg" alt="Profile" />
+        <img src="/images/profile.jpeg" alt="Buğra Yanılmaz" />
         <div className="profile-text">
           <h1>Buğra Yanılmaz</h1>
           <p>Software Developer</p>
@@ -78,7 +70,7 @@ function Sidebar({ activeSection, onSectionChange, isOpen }) {
               className={`nav-item ${
                 activeSection === item.id ? "active" : ""
               }`}
-              onClick={(e) => handleNavClick(e, item.path)}
+              onClick={onSectionChange}
             >
               <div className="nav-item-content">
                 <Icon className="custom-icon" />

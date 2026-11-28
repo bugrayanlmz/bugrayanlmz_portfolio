@@ -10,6 +10,7 @@ import About from "./components/About";
 import Journey from "./components/Journey";
 import Projects from "./components/Projects";
 import Trips from "./components/Trips";
+import NotFound from "./components/NotFound";
 import "./App.css";
 
 function AppContent() {
@@ -17,7 +18,7 @@ function AppContent() {
   const location = useLocation();
 
   const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
+    setSidebarOpen((open) => !open);
   };
 
   const handleSectionChange = () => {
@@ -38,9 +39,12 @@ function AppContent() {
 
   return (
     <div className="app">
-      <div
+      <button
+        type="button"
         className={`menu-toggle ${sidebarOpen ? "active" : ""}`}
         onClick={toggleSidebar}
+        aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+        aria-expanded={sidebarOpen}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -57,7 +61,7 @@ function AppContent() {
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-      </div>
+      </button>
 
       <Sidebar
         activeSection={getActiveSection()}
@@ -76,6 +80,7 @@ function AppContent() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/trips" element={<Trips />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>

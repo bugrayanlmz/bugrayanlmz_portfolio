@@ -16,7 +16,12 @@ function ProjectTimelineItem({
 
         {image && (
           <div className="project-timeline-image">
-            <img src={image} alt={`${title} Project`} />
+            <img
+              src={image}
+              alt={`${title} project screenshot`}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         )}
 

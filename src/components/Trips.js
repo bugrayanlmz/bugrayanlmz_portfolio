@@ -143,7 +143,7 @@ function Trips() {
       year: "2024",
       title: "Cologne, Germany",
       description:
-        "I feel lucky that my trip to Cologne coincided with Christmas time. ",
+        "I feel lucky that my trip to Cologne coincided with Christmas time.",
       image: "/images/almanya2.jpeg",
       connectedToNext: false,
     },
@@ -173,7 +173,12 @@ function Trips() {
                 <p className="trips-timeline-description">{trip.description}</p>
                 {trip.image && (
                   <div className="trips-timeline-image">
-                    <img src={trip.image} alt={trip.title} />
+                    <img
+                      src={trip.image}
+                      alt={`${trip.title} – ${trip.description}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 )}
               </div>

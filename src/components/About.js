@@ -9,20 +9,12 @@ function About() {
           Izmir, Turkey.
         </h1>
         <p>
-          I graduated Management Information Systems (EN) at Izmir Bakırçay
-          University. I am very interested in AI and I am developing myself in
+          I graduated from Management Information Systems (EN) at İzmir
+          Bakırçay University. I am very interested in AI and I am developing myself in
           this field.
         </p>
         <div className="buttons">
-          <a
-            href="https://calendar.google.com/calendar/u/0?cid=YnVncmF5YW5sbXpAZ21haWwuY29t"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            Book a Call
-          </a>
-          <a href="mailto:bugrayanlmz@gmail.com" className="btn btn-secondary">
+          <a href="mailto:bugrayanlmz@gmail.com" className="btn btn-primary">
             Send Mail
           </a>
         </div>
@@ -33,7 +25,7 @@ function About() {
         <div className="job">
           <div className="job-header">
             <span className="job-title">
-              Software Engineer Intern at Siskon Software & Otomation
+              Software Engineer Intern at Siskon Software & Automation
             </span>
             <span className="job-date">Feb 2026 - May 2026</span>
           </div>
@@ -54,7 +46,7 @@ function About() {
           <p className="job-description">
             I developed the front-end of the 'Kocaer Supplier Form' by
             implementing supplier/administrator workflows and an automated email
-            system to support the company's digital transformation goals
+            system to support the company's digital transformation goals.
           </p>
         </div>
         <div className="job">
@@ -76,7 +68,7 @@ function About() {
             <span className="job-title">İzmir Bakırçay University</span>
             <span className="job-date">2021 - 2026</span>
           </div>
-          <p className="job-description">Management Information Systems(EN)</p>
+          <p className="job-description">Management Information Systems (EN)</p>
         </div>
       </section>
     </div>

@@ -9,6 +9,8 @@ A personal portfolio website showcasing my software projects, professional exper
 - Career and education timeline.
 - Travel photo timeline.
 - Responsive layout with sidebar navigation and mobile menu.
+- 404 page for unknown routes.
+- Lazy-loaded images.
 
 ## Tech Stack
 
@@ -16,7 +18,7 @@ React 18, React Router 7, React Icons, and CSS. Development and builds use Creat
 
 ## Run Locally
 
-Requires Node.js 20 or later and npm. The repository's `.nvmrc` specifies Node 18, but React Router requires Node 20+.
+Requires Node.js 20 or later and npm (`.nvmrc` specifies Node 22).
 
 ```bash
 git clone https://github.com/bugrayanlmz/bugrayanlmz_portfolio.git
@@ -38,3 +40,9 @@ Static files are generated in `build/`. When deploying, configure a fallback to 
 ## Customize
 
 Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
+
+Resize phone photos before adding them (long edge ~1600px, roughly 200–500 KB each). On macOS:
+
+```bash
+sips -Z 1600 -s formatOptions 65 photo.jpg --out public/images/photo.jpg
+```
