@@ -560,10 +560,14 @@
 }
 
 .trips-timeline-item {
+  /* Column widths and spacing; the dashed line position is derived from these */
+  --trips-year-col: 100px;
+  --trips-dot-col: 40px;
+  --trips-gap: 60px;
   display: grid;
-  grid-template-columns: 100px 40px 1fr;
+  grid-template-columns: var(--trips-year-col) var(--trips-dot-col) 1fr;
   gap: 0;
-  margin-bottom: 60px;
+  margin-bottom: var(--trips-gap);
   position: relative;
 }
 
@@ -574,9 +578,11 @@
 .trips-timeline-item.connected::before {
   content: "";
   position: absolute;
-  left: 120px;
+  /* Center of the dot column */
+  left: calc(var(--trips-year-col) + var(--trips-dot-col) / 2);
+  transform: translateX(-50%);
   top: 0;
-  bottom: -60px;
+  bottom: calc(-1 * var(--trips-gap));
   width: 0;
   border-left: 1px dashed #e5e7eb;
   display: block;
@@ -779,12 +785,9 @@
 
   /* Trips Timeline Responsive */
   .trips-timeline-item {
-    grid-template-columns: 60px 30px 1fr;
-    margin-bottom: 40px;
-  }
-
-  .trips-timeline-item::before {
-    left: 75px;
+    --trips-year-col: 60px;
+    --trips-dot-col: 30px;
+    --trips-gap: 40px;
   }
 
   .trips-timeline-year {
