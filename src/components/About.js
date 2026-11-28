@@ -25,6 +25,18 @@ function About() {
         <div className="job">
           <div className="job-header">
             <span className="job-title">
+              Research Software Engineer Intern at Kiel University
+            </span>
+            <span className="job-date">Nov 2026 - Present</span>
+          </div>
+          <p className="job-description">
+            Extending ExplorViz, a 3D software visualization tool, to record
+            and visualize runtime traces during Java debugging.
+          </p>
+        </div>
+        <div className="job">
+          <div className="job-header">
+            <span className="job-title">
               Software Engineer Intern at Siskon Software & Automation
             </span>
             <span className="job-date">Feb 2026 - May 2026</span>

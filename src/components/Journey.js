@@ -4,6 +4,12 @@ import TimelineItem from "./TimelineItem";
 function Journey() {
   const timelineData = [
     {
+      date: "Nov 2026",
+      title: "Research Software Engineer Intern at Kiel University",
+      description:
+        "I joined Kiel University in Germany as a Research Software Engineer Intern. I'm extending ExplorViz, a research tool that visualizes software as 3D code cities, to record and visualize runtime traces during Java debugging.",
+    },
+    {
       date: "Jun 2026",
       title: "I graduated from university",
       description:
