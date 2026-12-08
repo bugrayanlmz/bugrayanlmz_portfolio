@@ -41,11 +41,7 @@ function AppContent() {
     return section || "about";
   };
 
-  // Check current page for different background patterns
-  const isProjectsPage =
-    location.pathname === "/projects" ||
-    location.pathname.startsWith("/projects/");
-  const isJourneyPage = location.pathname === "/journey";
+  // The writing page uses its own two-pane layout
   const isWritingPage =
     location.pathname === "/writing" ||
     location.pathname.startsWith("/writing/");
@@ -83,9 +79,9 @@ function AppContent() {
       />
 
       <main
-        className={`main-container ${isProjectsPage ? "bg-grid" : ""} ${
-          isJourneyPage ? "bg-dots" : ""
-        } ${isWritingPage ? "main-container--writing" : ""}`}
+        className={`main-container ${
+          isWritingPage ? "main-container--writing" : ""
+        }`}
       >
         <Routes>
           <Route path="/" element={<About />} />
