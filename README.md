@@ -8,6 +8,7 @@ A personal portfolio website showcasing my software projects, professional exper
 - Project showcase with descriptions, technologies, and live demos.
 - Career and education timeline.
 - Travel photo timeline.
+- Writing section with a post list panel and Markdown posts.
 - Responsive layout with sidebar navigation and mobile menu.
 - 404 page for unknown routes.
 - Lazy-loaded images.
@@ -39,7 +40,7 @@ Static files are generated in `build/`. When deploying, configure a fallback to 
 
 ## Customize
 
-Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), projects in [src/data/projects.js](src/data/projects.js) (each project's `slug` becomes its URL, e.g. `/projects/autohelper-car-assistant`), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
+Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), projects in [src/data/projects.js](src/data/projects.js) (each project's `slug` becomes its URL, e.g. `/projects/autohelper-car-assistant`), blog posts in [src/posts](src/posts) as Markdown files registered in [src/data/posts.js](src/data/posts.js) (posts marked `draft: true` only show up locally), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
 
 Resize phone photos before adding them (long edge ~1600px, roughly 200–500 KB each). On macOS:
 

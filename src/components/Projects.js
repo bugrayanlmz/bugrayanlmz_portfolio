@@ -26,13 +26,6 @@ function Projects() {
               <span className="project-card-date">{project.date}</span>
               <h2 className="project-card-title">{project.title}</h2>
               <p className="project-card-summary">{project.summary}</p>
-              <div className="tech-tags">
-                {project.techStack.map((tech) => (
-                  <span key={tech} className="tech-tag">
-                    {tech}
-                  </span>
-                ))}
-              </div>
               <span className="project-card-more">
                 View details <FiArrowRight />
               </span>

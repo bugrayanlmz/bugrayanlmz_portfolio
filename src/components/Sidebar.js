@@ -6,6 +6,7 @@ import {
   FiLayers,
   FiArrowUpRight,
   FiNavigation,
+  FiEdit3,
 } from "react-icons/fi";
 import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 
@@ -20,17 +21,24 @@ function Sidebar({ activeSection, onSectionChange, isOpen }) {
       path: "/projects",
     },
     {
+      id: "writing",
+      label: "Writing",
+      icon: FiEdit3,
+      number: "3",
+      path: "/writing",
+    },
+    {
       id: "journey",
       label: "Journey",
       icon: FiMap,
-      number: "3",
+      number: "4",
       path: "/journey",
     },
     {
       id: "trips",
       label: "Trips",
       icon: FiNavigation,
-      number: "4",
+      number: "5",
       path: "/trips",
     },
   ];

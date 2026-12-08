@@ -724,6 +724,307 @@
   border: 2px solid rgba(0, 0, 0, 0.1);
 }
 
+/* Writing: list panel + post */
+.main-container--writing {
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.writing-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.writing-list {
+  width: 340px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: #fcfcfc;
+  border-right: 1px solid #e5e7eb;
+}
+
+.writing-list-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 20px;
+  background: #fcfcfc;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.writing-list-header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.writing-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.writing-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #111827;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.writing-list-item:hover {
+  background: #f3f4f6;
+}
+
+.writing-list-item.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.writing-list-item-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.writing-list-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.writing-list-item.active .writing-list-item-meta {
+  color: #9ca3af;
+}
+
+.draft-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.writing-list-empty {
+  padding: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.writing-content {
+  flex: 1;
+  min-width: 0;
+  padding: 80px 60px;
+}
+
+.writing-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: calc(100vh - 160px);
+  font-size: 15px;
+  color: #9ca3af;
+}
+
+.writing-placeholder svg {
+  width: 28px;
+  height: 28px;
+}
+
+.writing-post {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.writing-back-link {
+  display: none;
+}
+
+.writing-post-header {
+  margin-bottom: 32px;
+}
+
+.writing-post-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.writing-post-meta {
+  font-size: 15px;
+  color: #9ca3af;
+}
+
+.writing-post-cover {
+  margin-bottom: 36px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.writing-post-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.writing-post-error {
+  color: #b91c1c;
+}
+
+/* Markdown content of a post */
+.prose {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2 {
+  margin-top: 2em;
+  font-size: 22px;
+  line-height: 1.3;
+  color: #111827;
+}
+
+.prose h3 {
+  margin-top: 1.6em;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #111827;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.75em;
+}
+
+.prose a {
+  color: #111827;
+  text-decoration: underline;
+  text-decoration-color: #d1d5db;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.prose a:hover {
+  text-decoration-color: #111827;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  padding-left: 1em;
+  border-left: 3px solid #e5e7eb;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.prose hr {
+  margin: 2.5em 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 600;
+  color: #111827;
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .writing-list {
+    width: 280px;
+  }
+
+  .writing-content {
+    padding: 56px 36px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .menu-toggle {
@@ -847,6 +1148,68 @@
 
   .section-title {
     font-size: 24px;
+  }
+
+  /* Writing: one pane at a time */
+  .main-container.main-container--writing {
+    padding: 0;
+  }
+
+  .writing-layout {
+    display: block;
+    min-height: 0;
+  }
+
+  .writing-layout.has-post .writing-list,
+  .writing-layout:not(.has-post) .writing-content {
+    display: none;
+  }
+
+  .writing-list {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    background: transparent;
+    border-right: none;
+  }
+
+  .writing-list-header {
+    position: static;
+    height: auto;
+    padding: 12px 24px 8px;
+    background: transparent;
+    border-bottom: none;
+  }
+
+  .writing-list-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+  }
+
+  .writing-list-items {
+    padding: 8px 12px 32px;
+  }
+
+  .writing-list-empty {
+    padding: 8px 24px;
+  }
+
+  .writing-content {
+    padding: 12px 24px 40px;
+  }
+
+  .writing-back-link {
+    display: inline-flex;
+  }
+
+  .writing-post-title {
+    font-size: 26px;
+  }
+
+  .prose {
+    font-size: 15px;
   }
 
   /* Trips Timeline Responsive */

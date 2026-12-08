@@ -10,6 +10,7 @@ import About from "./components/About";
 import Journey from "./components/Journey";
 import Projects from "./components/Projects";
 import ProjectDetail from "./components/ProjectDetail";
+import Writing from "./components/Writing";
 import Trips from "./components/Trips";
 import NotFound from "./components/NotFound";
 import "./App.css";
@@ -45,6 +46,9 @@ function AppContent() {
     location.pathname === "/projects" ||
     location.pathname.startsWith("/projects/");
   const isJourneyPage = location.pathname === "/journey";
+  const isWritingPage =
+    location.pathname === "/writing" ||
+    location.pathname.startsWith("/writing/");
 
   return (
     <div className="app">
@@ -81,13 +85,14 @@ function AppContent() {
       <main
         className={`main-container ${isProjectsPage ? "bg-grid" : ""} ${
           isJourneyPage ? "bg-dots" : ""
-        }`}
+        } ${isWritingPage ? "main-container--writing" : ""}`}
       >
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/writing/:slug?" element={<Writing />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/trips" element={<Trips />} />
           <Route path="*" element={<NotFound />} />
