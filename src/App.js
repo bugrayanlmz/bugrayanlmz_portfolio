@@ -46,6 +46,13 @@ function AppContent() {
     location.pathname === "/writing" ||
     location.pathname.startsWith("/writing/");
 
+  // Soft colored background glow, per section (not on Home or Writing)
+  const GLOW_SECTIONS = ["projects", "journey", "trips"];
+  const section = location.pathname.split("/")[1];
+  const glowClass = GLOW_SECTIONS.includes(section)
+    ? `page-glow page-glow--${section}`
+    : "";
+
   return (
     <div className="app">
       <button
@@ -81,7 +88,7 @@ function AppContent() {
       <main
         className={`main-container ${
           isWritingPage ? "main-container--writing" : ""
-        }`}
+        } ${glowClass}`}
       >
         <Routes>
           <Route path="/" element={<About />} />

@@ -20,6 +20,54 @@
   background-color: #ffffff;
 }
 
+/* Soft colored background glow (Projects, Journey, Trips).
+   Sizes are in px so the glow stays near the top on long pages. */
+.page-glow {
+  background-repeat: no-repeat;
+}
+
+/* Light blue haze across the top */
+.page-glow--journey {
+  background-image: radial-gradient(
+      1200px 460px at 70% -100px,
+      rgba(186, 214, 250, 0.75),
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      800px 380px at 10% -120px,
+      rgba(219, 234, 254, 0.7),
+      rgba(255, 255, 255, 0) 70%
+    );
+}
+
+/* Lavender blob to the right */
+.page-glow--projects {
+  background-image: radial-gradient(
+      620px 560px at 72% 360px,
+      rgba(221, 214, 254, 0.5),
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      900px 380px at 50% -140px,
+      rgba(237, 233, 254, 0.6),
+      rgba(255, 255, 255, 0) 70%
+    );
+}
+
+/* Warm peach haze for travel photos */
+.page-glow--trips {
+  background-image: radial-gradient(
+      1100px 420px at 70% -120px,
+      rgba(254, 215, 170, 0.45),
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      700px 360px at 5% -100px,
+      rgba(253, 230, 138, 0.3),
+      rgba(255, 255, 255, 0) 70%
+    );
+}
+
 /* Menu Toggle */
 .menu-toggle {
   display: none;
@@ -1069,11 +1117,12 @@
     transform: translateX(0);
   }
 
+  /* Space for the menu button is padding (not margin) so page
+     backgrounds reach the top of the screen */
   .main-container {
     margin-left: 0;
     width: 100%;
-    padding: 24px;
-    margin-top: 60px;
+    padding: 84px 24px 24px;
     justify-content: flex-start;
   }
 
@@ -1138,7 +1187,7 @@
 
   /* Writing: one pane at a time */
   .main-container.main-container--writing {
-    padding: 0;
+    padding: 60px 0 0;
   }
 
   .writing-layout {
