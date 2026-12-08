@@ -7,7 +7,7 @@ import {
   FiArrowUpRight,
   FiNavigation,
 } from "react-icons/fi";
-import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
+import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 
 function Sidebar({ activeSection, onSectionChange, isOpen }) {
   const navItems = [
@@ -36,7 +36,6 @@ function Sidebar({ activeSection, onSectionChange, isOpen }) {
   ];
 
   const socialLinks = [
-    { name: "X (Twitter)", url: "https://x.com/bugrayanlmz", icon: FaXTwitter },
     { name: "GitHub", url: "https://github.com/bugrayanlmz", icon: FaGithub },
     {
       name: "LinkedIn",

@@ -13,11 +13,6 @@ function About() {
           Bakırçay University. I am very interested in AI and I am developing myself in
           this field.
         </p>
-        <div className="buttons">
-          <a href="mailto:bugrayanlmz@gmail.com" className="btn btn-primary">
-            Send Mail
-          </a>
-        </div>
       </div>
 
       <section className="experience">
