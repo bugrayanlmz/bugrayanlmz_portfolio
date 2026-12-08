@@ -39,7 +39,7 @@ Static files are generated in `build/`. When deploying, configure a fallback to 
 
 ## Customize
 
-Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
+Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), projects in [src/data/projects.js](src/data/projects.js) (each project's `slug` becomes its URL, e.g. `/projects/autohelper-car-assistant`), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
 
 Resize phone photos before adding them (long edge ~1600px, roughly 200–500 KB each). On macOS:
 

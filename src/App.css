@@ -472,85 +472,192 @@
   color: #64748b;
 }
 
-/* Project Timeline Styles */
-.project-timeline-item .timeline-content {
-  padding-right: 20px;
+/* Projects: card grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.project-timeline-image {
-  margin: 20px 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.project-timeline-image:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-}
-
-.project-timeline-image img {
-  width: 100%;
-  height: auto;
-  max-height: 300px;
-  object-fit: cover;
-  display: block;
-  transition: all 0.3s ease;
-}
-
-.project-timeline-image:hover img {
-  transform: scale(1.05);
-}
-
-.project-timeline-tech {
+.project-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: #d1d5db;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.project-card-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.project-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-card-image img {
+  transform: scale(1.04);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.project-card-date {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.project-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.project-card-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
   margin-bottom: 16px;
 }
 
-.tech-tag-timeline {
-  padding: 6px 14px;
-  background: #f3f4f6;
-  color: #374151;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid #e5e7eb;
-  transition: all 0.2s ease;
-  cursor: default;
-}
-
-.tech-tag-timeline:hover {
-  background: #e5e7eb;
-  transform: translateY(-1px);
-}
-
-.project-timeline-link {
-  margin-top: 20px;
-}
-
-.timeline-demo-btn {
+.project-card-more {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 20px;
-  background: #000000;
-  color: #ffffff;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
+  margin-top: auto;
+  padding-top: 16px;
   font-size: 14px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+  color: #111827;
 }
 
-.timeline-demo-btn:hover {
-  background: #333333;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+.project-card-more svg {
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover .project-card-more svg {
+  transform: translateX(3px);
+}
+
+/* Tech tags (cards and detail page) */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-tag {
+  padding: 5px 12px;
+  background: #f3f4f6;
+  color: #374151;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+}
+
+/* Projects: detail page */
+.project-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-back-link:hover {
+  color: #111827;
+}
+
+.project-back-link svg {
+  transition: transform 0.2s ease;
+}
+
+.project-back-link:hover svg {
+  transform: translateX(-3px);
+}
+
+.project-detail-header {
+  margin-bottom: 28px;
+}
+
+.project-detail-title {
+  margin-bottom: 16px;
+}
+
+.project-detail-image {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  margin-bottom: 36px;
+}
+
+.project-detail-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-detail-body {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+.project-detail-body h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #2c3e50;
+}
+
+.project-detail-body p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.project-demo-btn {
+  gap: 6px;
 }
 
 /* Trips Timeline Section */
@@ -746,23 +853,18 @@
     font-size: 18px;
   }
 
-  .project-timeline-image {
-    margin: 12px 0;
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .project-timeline-image img {
-    max-height: 200px;
+  .project-detail-image {
+    border-radius: 12px;
+    margin-bottom: 28px;
   }
 
-  .tech-tag-timeline {
-    font-size: 12px;
-    padding: 5px 10px;
-  }
-
-  .timeline-demo-btn {
+  .project-demo-btn {
     width: 100%;
-    justify-content: center;
-    padding: 12px 20px;
   }
 
   .intro h1 {

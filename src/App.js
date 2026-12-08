@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,6 +9,7 @@ import Sidebar from "./components/Sidebar";
 import About from "./components/About";
 import Journey from "./components/Journey";
 import Projects from "./components/Projects";
+import ProjectDetail from "./components/ProjectDetail";
 import Trips from "./components/Trips";
 import NotFound from "./components/NotFound";
 import "./App.css";
@@ -16,6 +17,11 @@ import "./App.css";
 function AppContent() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+
+  // Start each page at the top (e.g. opening a project from further down the list)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const toggleSidebar = () => {
     setSidebarOpen((open) => !open);
@@ -29,12 +35,15 @@ function AppContent() {
 
   // Get current path to determine active section
   const getActiveSection = () => {
-    const path = location.pathname.slice(1); // Remove leading /
-    return path || "about";
+    // First path segment, so /projects/<slug> still highlights "projects"
+    const section = location.pathname.split("/")[1];
+    return section || "about";
   };
 
   // Check current page for different background patterns
-  const isProjectsPage = location.pathname === "/projects";
+  const isProjectsPage =
+    location.pathname === "/projects" ||
+    location.pathname.startsWith("/projects/");
   const isJourneyPage = location.pathname === "/journey";
 
   return (
@@ -78,6 +87,7 @@ function AppContent() {
           <Route path="/" element={<About />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/trips" element={<Trips />} />
           <Route path="*" element={<NotFound />} />
