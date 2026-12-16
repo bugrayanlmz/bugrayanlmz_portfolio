@@ -14,7 +14,13 @@ function Projects() {
             to={`/projects/${project.slug}`}
             className="project-card"
           >
-            <div className="project-card-image">
+            <div
+              className={`project-card-image ${
+                project.imageFit === "contain"
+                  ? "project-card-image--contain"
+                  : ""
+              }`}
+            >
               <img
                 src={project.image}
                 alt={`${project.title} screenshot`}
@@ -23,7 +29,12 @@ function Projects() {
               />
             </div>
             <div className="project-card-body">
-              <span className="project-card-date">{project.date}</span>
+              <div className="project-card-meta">
+                <span className="project-card-date">{project.date}</span>
+                {project.inProgress && (
+                  <span className="project-status">In progress</span>
+                )}
+              </div>
               <h2 className="project-card-title">{project.title}</h2>
               <p className="project-card-summary">{project.summary}</p>
               <span className="project-card-more">

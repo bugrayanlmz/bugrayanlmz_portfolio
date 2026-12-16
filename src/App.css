@@ -579,6 +579,32 @@
   display: block;
 }
 
+.project-card-image.project-card-image--contain {
+  background: #ffffff;
+}
+
+.project-card-image--contain img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-card-meta .project-card-date {
+  margin-bottom: 0;
+}
+
+.project-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d97706;
+}
+
 .project-card-body {
   display: flex;
   flex-direction: column;
@@ -695,6 +721,71 @@
   line-height: 1.75;
   color: #4b5563;
   margin-bottom: 16px;
+}
+
+.project-detail-body strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.project-detail-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+.project-detail-body a {
+  color: #111827;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Screenshot gallery on the project detail page */
+.project-screenshots h2 {
+  margin-bottom: 20px;
+}
+
+.project-screenshot {
+  margin: 0 0 40px;
+}
+
+.project-screenshot-question {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.project-screenshot-number {
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}
+
+.project-screenshot-image {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  background: #0f1729;
+  margin-bottom: 14px;
+}
+
+.project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-screenshot figcaption {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
 }
 
 .project-demo-btn {
