@@ -68,35 +68,135 @@
     );
 }
 
-/* Menu Toggle */
-.menu-toggle {
-  display: none;
+/* Mobile: top bar with the menu button */
+.mobile-bar {
   position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  justify-content: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
   align-items: center;
+  height: calc(52px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 12px 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #111827;
   cursor: pointer;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.menu-toggle:hover {
-  background: rgba(0, 0, 0, 0.05);
+.mobile-menu-trigger:active {
+  background: #f3f4f6;
 }
 
-.menu-toggle svg {
-  width: 24px;
-  height: 24px;
-  color: #000000;
+.mobile-menu-trigger:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+.mobile-menu-trigger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile: glass menu that rises from the bottom edge, edge to edge */
+.mobile-menu-anchor {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -72px;
+  height: 64px;
+  border-radius: 32px;
+  pointer-events: none;
+}
+
+/* The menu's own placement (next to its button) is overridden: it always sits
+   at the bottom. It reaches below the screen so its lower corners stay hidden. */
+.mobile-menu-content.glass-menu-content {
+  --menu-overhang: 40px;
+  inset: auto 0 calc(var(--menu-overhang) * -1) 0 !important;
+  position-try-fallbacks: none !important;
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding: 14px 12px
+    calc(var(--menu-overhang) + 16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 32px;
+  font-size: 17px;
+}
+
+/* Scrolls inside the glass when the screen is short (a phone on its side) */
+.mobile-menu-content .glass-menu-list {
+  max-height: calc(100vh - 54px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 54px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.mobile-menu-content .glass-menu-item {
+  height: 52px;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.mobile-menu-content .glass-menu-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-menu-content .glass-menu-separator {
+  margin: 8px 16px;
+}
+
+.mobile-menu-profile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+}
+
+.mobile-menu-profile img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mobile-menu-profile strong,
+.mobile-menu-profile span {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mobile-menu-profile span {
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.mobile-menu-item--active {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.mobile-menu-arrow {
+  margin-left: auto;
+  opacity: 0.5;
 }
 
 /* Sidebar */
@@ -1194,27 +1294,12 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-  .menu-toggle {
-    display: flex;
-  }
-
-  .sidebar {
-    transform: translateX(-100%);
-    z-index: 1000;
-    width: 100%;
-    max-width: 320px;
-  }
-
-  .sidebar.active {
-    transform: translateX(0);
-  }
-
   /* Space for the menu button is padding (not margin) so page
      backgrounds reach the top of the screen */
   .main-container {
     margin-left: 0;
     width: 100%;
-    padding: 84px 24px 24px;
+    padding: 88px 24px 40px;
     justify-content: flex-start;
   }
 
@@ -1280,7 +1365,7 @@
 
   /* Writing: one pane at a time */
   .main-container.main-container--writing {
-    padding: 60px 0 0;
+    padding: 64px 0 24px;
   }
 
   .writing-layout {

@@ -1,64 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  FiHome,
-  FiMap,
-  FiLayers,
-  FiArrowUpRight,
-  FiNavigation,
-  FiEdit3,
-} from "react-icons/fi";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
+import { navItems, socialLinks } from "../data/navigation";
 
-function Sidebar({ activeSection, onSectionChange, isOpen }) {
-  const navItems = [
-    { id: "about", label: "Home", icon: FiHome, number: "1", path: "/" },
-    {
-      id: "projects",
-      label: "Projects",
-      icon: FiLayers,
-      number: "2",
-      path: "/projects",
-    },
-    {
-      id: "writing",
-      label: "Writing",
-      icon: FiEdit3,
-      number: "3",
-      path: "/writing",
-    },
-    {
-      id: "journey",
-      label: "Journey",
-      icon: FiMap,
-      number: "4",
-      path: "/journey",
-    },
-    {
-      id: "trips",
-      label: "Trips",
-      icon: FiNavigation,
-      number: "5",
-      path: "/trips",
-    },
-  ];
-
-  const socialLinks = [
-    { name: "GitHub", url: "https://github.com/bugrayanlmz", icon: FaGithub },
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/bugrayanlmz/",
-      icon: FaLinkedin,
-    },
-    {
-      name: "Instagram",
-      url: "https://www.instagram.com/bugrayanlmz/",
-      icon: FaInstagram,
-    },
-  ];
-
+function Sidebar({ activeSection }) {
   return (
-    <aside className={`sidebar ${isOpen ? "active" : ""}`}>
+    <aside className="sidebar">
       <div className="profile">
         <img src="/images/profile.jpeg" alt="Buğra Yanılmaz" />
         <div className="profile-text">
@@ -77,7 +24,6 @@ function Sidebar({ activeSection, onSectionChange, isOpen }) {
               className={`nav-item ${
                 activeSection === item.id ? "active" : ""
               }`}
-              onClick={onSectionChange}
             >
               <div className="nav-item-content">
                 <Icon className="custom-icon" />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -15,24 +15,34 @@ import Trips from "./components/Trips";
 import NotFound from "./components/NotFound";
 import "./App.css";
 
+// The glass menu is only downloaded on phones
+const MobileMenu = lazy(() => import("./components/MobileMenu"));
+const MOBILE_QUERY = "(max-width: 768px)";
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(MOBILE_QUERY).matches
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_QUERY);
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return isMobile;
+}
+
 function AppContent() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isMobile = useIsMobile();
   const location = useLocation();
 
   // Start each page at the top (e.g. opening a project from further down the list)
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
-
-  const toggleSidebar = () => {
-    setSidebarOpen((open) => !open);
-  };
-
-  const handleSectionChange = () => {
-    if (window.innerWidth <= 768) {
-      setSidebarOpen(false);
-    }
-  };
 
   // Get current path to determine active section
   const getActiveSection = () => {
@@ -55,35 +65,13 @@ function AppContent() {
 
   return (
     <div className="app">
-      <button
-        type="button"
-        className={`menu-toggle ${sidebarOpen ? "active" : ""}`}
-        onClick={toggleSidebar}
-        aria-label={sidebarOpen ? "Close menu" : "Open menu"}
-        aria-expanded={sidebarOpen}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <Sidebar
-        activeSection={getActiveSection()}
-        onSectionChange={handleSectionChange}
-        isOpen={sidebarOpen}
-      />
+      {isMobile ? (
+        <Suspense fallback={<header className="mobile-bar" />}>
+          <MobileMenu activeSection={getActiveSection()} />
+        </Suspense>
+      ) : (
+        <Sidebar activeSection={getActiveSection()} />
+      )}
 
       <main
         className={`main-container ${

@@ -9,13 +9,13 @@ A personal portfolio website showcasing my software projects, professional exper
 - Career and education timeline.
 - Travel photo timeline.
 - Writing section with a post list panel and Markdown posts.
-- Responsive layout with sidebar navigation and mobile menu.
+- Responsive layout with sidebar navigation and, on phones, a glass menu that opens upwards (from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), MIT).
 - 404 page for unknown routes.
 - Lazy-loaded images.
 
 ## Tech Stack
 
-React 18, React Router 7, React Icons, and CSS. Development and builds use Create React App (`react-scripts`).
+React 19, React Router 7, React Icons, and CSS. Development and builds use Create React App (`react-scripts`).
 
 ## Run Locally
 
@@ -40,7 +40,7 @@ Static files are generated in `build/`. When deploying, configure a fallback to 
 
 ## Customize
 
-Update page content in [src/components](src/components), social links in [Sidebar.js](src/components/Sidebar.js), projects in [src/data/projects.js](src/data/projects.js) (each project's `slug` becomes its URL, e.g. `/projects/autohelper-car-assistant`), blog posts in [src/posts](src/posts) as Markdown files registered in [src/data/posts.js](src/data/posts.js) (posts marked `draft: true` only show up locally), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
+Update page content in [src/components](src/components), menu and social links in [src/data/navigation.js](src/data/navigation.js), projects in [src/data/projects.js](src/data/projects.js) (each project's `slug` becomes its URL, e.g. `/projects/autohelper-car-assistant`), blog posts in [src/posts](src/posts) as Markdown files registered in [src/data/posts.js](src/data/posts.js) (posts marked `draft: true` only show up locally), and styles in [src/App.css](src/App.css). Store images in `public/images/`.
 
 Resize phone photos before adding them (long edge ~1600px, roughly 200–500 KB each). On macOS:
 
