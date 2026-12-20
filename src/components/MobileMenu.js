@@ -13,8 +13,9 @@ import { navItems, socialLinks } from "../data/navigation";
 
 // Phone navigation: the button in the top bar brings the menu up from the bottom.
 function MobileMenu({ activeSection }) {
+  // modal: the page behind does not scroll while the menu is open
   return (
-    <GlassDropdownMenu>
+    <GlassDropdownMenu modal>
       <header className="mobile-bar">
         <GlassDropdownMenuTrigger
           className="mobile-menu-trigger"
