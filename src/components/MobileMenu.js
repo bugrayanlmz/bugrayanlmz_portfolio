@@ -47,7 +47,10 @@ function MobileMenu({ activeSection }) {
             {label}
           </GlassDropdownMenuItem>
         ))}
-        <GlassDropdownMenuSeparator />
+        <GlassDropdownMenuSeparator className="mobile-menu-social-line" />
+        <div className="mobile-menu-heading" data-glass-item="">
+          Online
+        </div>
         {socialLinks.map(({ name, url, icon: Icon }) => (
           <GlassDropdownMenuItem
             key={name}
